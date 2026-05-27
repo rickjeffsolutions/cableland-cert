@@ -1,0 +1,126 @@
+# cableland-cert — .gitignore
+# last touched by me at 2am because Kowalski pushed his entire venv AGAIN
+# seriamente, ogni volta... ogni maledetta volta
+
+# ============================================================
+# compiled / build artifacts
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# go binaries
+/cableland-cert
+/bin/cableland-cert
+*.exe
+
+# ============================================================
+# secrets — DO NOT COMMIT THESE
+# TODO: write a pre-commit hook so jenkins catches this (ticket #CC-1140)
+# ============================================================
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+# не трогай — local root CA bundle, не должно быть в репо никогда
+local_ca_bundle/
+ca-bundle-override.*
+trust_anchors_local/
+
+# stripe / payment stuff (billing module in v2, don't ask)
+# stripe_key_live_* — Fatima said she'd rotate it but that was March 14
+stripe_creds.json
+payment_keys.local.*
+
+# ============================================================
+# local cert bundles — this is the whole point of the product
+# please don't commit your test landing station certs omg
+# ============================================================
+certs/local/
+certs/dev/
+certs/staging-override/
+*.landing.pem
+*.station.crt
+*.station.key
+station_bundle_local/
+# CR-2291 — Petrov somehow committed a real Tata TGN cert last quarter. never again
+real_certs/
+
+# ============================================================
+# audit log dumps — these get HUGE and have PII in them
+# see JIRA-8827 before touching this section
+# ============================================================
+audit_logs/
+*.auditlog
+*.audit.json
+audit_dump_*/
+log_export_*/
+/tmp/
+logs/
+*.log
+
+# ============================================================
+# IDE / editor garbage
+# ============================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# mio IDE lascia questi ovunque, basta
+*.iml
+.project
+.classpath
+
+# ============================================================
+# test / coverage
+# ============================================================
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+coverage.xml
+*.cover
+nosetests.xml
+test_output/
+# local integration test configs (has hardcoded IPs for the Malta test station)
+integration_local.yaml
+tests/local_fixtures/
+
+# ============================================================
+# local dev / misc
+# ============================================================
+.venv/
+venv/
+env/
+node_modules/
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+# インフラ周りは絶対コミットするな
+infra/local/
+docker-compose.override.yml
+
+# scratch files — yes I know, I'll clean these up
+# (blocked since November, don't judge me)
+scratch/
+_tmp/
+notes_personal.txt
+TODO_local.md
+wip_*/
